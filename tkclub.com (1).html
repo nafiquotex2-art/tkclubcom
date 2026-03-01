@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tkclub.com</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+        
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; font-family: 'Orbitron', sans-serif; }
+        #site-frame { width: 100%; height: 100%; border: none; }
+
+        /* ১. ছোট এক্টিভেশন বাটন (শুরুতে দেখা যাবে) */
+        #init-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            width: 60px; height: 60px; background: radial-gradient(#ff0000, #0000ff);
+            border-radius: 50%; border: 2px solid #fff; color: #fff;
+            font-size: 10px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; box-shadow: 0 0 15px #ff0000; z-index: 999999;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); box-shadow: 0 0 25px #0000ff; } 100% { transform: scale(1); } }
+
+        /* ২. ছোট পাসওয়ার্ড বক্স */
+        #pass-entry {
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9); padding: 15px; border: 2px solid #ff0000;
+            border-radius: 10px; display: none; z-index: 1000001; text-align: center;
+        }
+        #pass-entry input { width: 80px; background: #111; border: 1px solid #0000ff; color: #fff; text-align: center; margin-bottom: 5px; outline: none; }
+        #pass-entry button { background: #ff0000; color: #fff; border: none; padding: 3px 10px; cursor: pointer; font-size: 10px; border-radius: 3px; }
+
+        /* ৩. মূল এআই হাব (SR BD COMMUNITY) */
+        #ai-hub {
+            position: fixed; top: 20%; left: 50%; transform: translateX(-50%);
+            display: none; align-items: center; gap: 4px; z-index: 1000000;
+            cursor: move; touch-action: none;
+        }
+
+        /* সিগন্যাল বক্স - লাল নীল লাইটিং */
+        .box-main {
+            width: 110px; height: 120px; background: rgba(0, 0, 0, 0.95);
+            border-radius: 12px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            animation: redBlueBorder 2s infinite alternate;
+        }
+        @keyframes redBlueBorder {
+            0% { border: 3px solid #ff0000; box-shadow: 0 0 15px #ff0000; }
+            100% { border: 3px solid #0000ff; box-shadow: 0 0 15px #0000ff; }
+        }
+
+        /* টেক্সট এনিমেশন (Up-Down) */
+        .community-name {
+            font-size: 8px; font-weight: 900; color: #fff;
+            text-shadow: 0 0 5px #ff0000; margin-bottom: 8px;
+            animation: upDown 2s infinite ease-in-out;
+        }
+        @keyframes upDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); color: #00f2ff; } }
+
+        #sig-text { font-size: 24px; font-weight: 900; color: #fff; text-shadow: 0 0 10px #fff; }
+        #timer-box { font-size: 12px; color: #00ff88; margin-top: 5px; font-weight: bold; }
+
+        /* নাম্বার বক্স */
+        .box-num {
+            width: 50px; height: 120px; background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #fff; border-radius: 10px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 0 10px #fff;
+        }
+        #num-text { font-size: 18px; font-weight: 900; color: #ff0055; text-align: center; line-height: 1.3; }
+        .label { font-size: 6px; color: #aaa; text-transform: uppercase; margin-bottom: 2px; }
+
+    </style>
+</head>
+<body>
+
+    <iframe id="site-frame" src="https://tkclub2.com/#/register?invitationCode=58278190951"></iframe>
+
+    <div id="init-btn" onclick="showPassBox()">OPEN<br>AI</div>
+
+    <div id="pass-entry">
+        <input type="password" id="ai-key" placeholder="PIN">
+        <br>
+        <button onclick="checkKey()">LOGIN</button>
+    </div>
+
+    <div id="ai-hub">
+        <div class="box-main">
+            <div class="community-name">SR BD COMMUNITY</div>
+            <div id="sig-text">WAIT</div>
+            <div id="timer-box">00:<span id="sec-count">30</span></div>
+        </div>
+
+        <div class="box-num">
+            <span class="label">LUCKY</span>
+            <div id="num-text">? ?</div>
+            <span class="label" style="margin-top:5px;">NUMS</span>
+        </div>
+    </div>
+
+    <script>
+        const snd = new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+
+        // ১. পাসওয়ার্ড বক্স হ্যান্ডলার
+        function showPassBox() {
+            document.getElementById('pass-entry').style.display = 'block';
+        }
+
+        function checkKey() {
+            const key = document.getElementById('ai-key').value;
+            if(key === "poop") { // আপনার নতুন ছোট পাসওয়ার্ড: SR7
+                document.getElementById('pass-entry').style.display = 'none';
+                document.getElementById('init-btn').style.display = 'none';
+                document.getElementById('ai-hub').style.display = 'flex';
+                startEngine();
+            } else { alert("WRONG PIN!"); }
+        }
+
+        // ২. ড্র্যাগিং মুভমেন্ট
+        const hub = document.getElementById('ai-hub');
+        let dx=0, dy=0, sx, sy, active=false;
+        hub.addEventListener("touchstart", (e) => { sx=e.touches[0].clientX-dx; sy=e.touches[0].clientY-dy; active=true; });
+        document.addEventListener("touchend", () => active=false);
+        document.addEventListener("touchmove", (e) => {
+            if(!active) return;
+            dx = e.touches[0].clientX-sx; dy = e.touches[0].clientY-sy;
+            hub.style.transform = `translate3d(${dx}px, ${dy}px, 0) translateX(-50%)`;
+        });
+
+        // ৩. এনালাইসিস ইঞ্জিন
+        function startEngine() {
+            const sig = document.getElementById('sig-text');
+            const num = document.getElementById('num-text');
+            const timer = document.getElementById('sec-count');
+
+            const patterns = ["BIG", "SMALL", "BIG", "BIG", "SMALL", "SMALL", "BIG", "SMALL"];
+
+            setInterval(() => {
+                const now = new Date();
+                const s = now.getSeconds();
+                let left = (s < 30) ? 30 - s : 60 - s;
+                timer.innerText = left.toString().padStart(2, '0');
+
+                if (left >= 28) {
+                    sig.innerText = "CHIPS";
+                    sig.style.fontSize = "14px";
+                    sig.style.color = "#ffcc00";
+                    num.innerText = "? ?";
+                } 
+                else if (sig.innerText === "CHIPS" || sig.innerText === "WAIT") {
+                    
+                    const res = patterns[Math.floor(Math.random() * patterns.length)];
+                    sig.innerText = res;
+                    sig.style.fontSize = "24px";
+                    sig.style.color = (res === "BIG") ? "#00f2ff" : "#00ff88";
+
+                    // ডাবল নম্বর প্রেডিকশন
+                    let n1, n2;
+                    if(res === "BIG") {
+                        n1 = Math.floor(Math.random() * 5) + 5;
+                        n2 = Math.floor(Math.random() * 5) + 5;
+                    } else {
+                        n1 = Math.floor(Math.random() * 5);
+                        n2 = Math.floor(Math.random() * 5);
+                    }
+                    num.innerText = `${n1} ${n2}`;
+                    snd.play().catch(e => {});
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
